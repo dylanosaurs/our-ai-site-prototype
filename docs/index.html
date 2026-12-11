@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#242044">
+  <meta name="description" content="An exploratory OUR.ai research tools directory that helps researchers discover and understand open-source AI research skills.">
+  <title>OUR.ai Research Tools — Prototype</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <script defer src="assets/catalog.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div class="notice"><strong>Independent concept prototype</strong><span class="notice-separator">·</span> Not the official OUR.ai site. Tool statuses and download approvals are not asserted here.</div>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top" aria-label="OUR.ai Research Tools home"><span class="brand-mark" aria-hidden="true">O</span><span>OUR<span class="brand-dot">.ai</span><small>Research tools</small></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#browse">Explore tools</a><a href="#how">How it works</a><a href="#contribute">Contribute</a>
+      </nav>
+      <a class="button button-outline header-gh" href="https://github.com/open-user-research/tool-repository" target="_blank" rel="noopener noreferrer">View GitHub ↗</a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span>OPEN TOOLS · OPEN PRACTICE</div>
+          <h1 id="hero-title">Research tools you can <em>understand</em>, not just use.</h1>
+          <p>Discover open-source AI research skills. See what they do, examine their source and limitations, and make informed decisions before using them in your research.</p>
+          <div class="hero-actions"><a class="button button-primary" href="#browse">Explore tools <span aria-hidden="true">→</span></a><a class="button button-ghost" href="#how">How OUR.ai works <span aria-hidden="true">↗</span></a></div>
+          <p class="hero-note">GitHub is part of the experience: inspect source, track versions and credit the tools you use.</p>
+        </div>
+        <aside class="hero-visual" aria-label="Three steps to informed use">
+          <div class="visual-top"><span class="visual-stars">✳</span><span>RESEARCH TOOL JOURNEY</span></div>
+          <div class="visual-step"><div class="step-visual-icon">01</div><div><strong>Find a tool</strong><span>Start with the research task</span></div><span class="step-arrow">↘</span></div>
+          <div class="visual-step"><div class="step-visual-icon">02</div><div><strong>Understand it</strong><span>Purpose · evidence · limitations</span></div><span class="step-arrow">↘</span></div>
+          <div class="visual-step"><div class="step-visual-icon">03</div><div><strong>Use & credit</strong><span>Inspect source and record the version</span></div><span class="step-arrow">✓</span></div>
+          <div class="visual-footer">Built on open-source practices, not a black box.</div>
+        </aside>
+      </div>
+    </section>
+    <section class="content-section browse" id="browse" aria-labelledby="browse-title">
+      <div class="container">
+        <div class="section-heading"><div><div class="overline">THE LIBRARY</div><h2 id="browse-title">Explore research tools</h2><p>Start with the task you're trying to accomplish.</p></div><div class="section-aside">Pilot catalogue <span>•</span> 2 WG-04 examples</div></div>
+        <div class="filters">
+          <label class="search-box"><span class="sr-only">Search tools by name or research task</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16.5 16.5 4 4"></path></svg><input type="search" id="search-input" placeholder="Search tools or research tasks…" autocomplete="off"></label>
+          <div class="filter-row" aria-label="Filter tools by research task"><span class="filter-label">Research task</span><div id="category-filters" class="chip-group" role="group" aria-label="Research task filters"></div></div>
+        </div>
+        <p id="result-count" class="results-meta" role="status" aria-live="polite"></p>
+        <div id="tool-cards" class="tool-grid" aria-label="Research tool results"></div>
+        <div id="no-results" class="empty-state" hidden><h3>No matching tools</h3><p>Try a different research task or search term.</p><button id="clear-filters" class="button button-outline" type="button">Clear filters</button></div>
+        <div id="detail-panel" class="detail-panel" hidden tabindex="-1" aria-labelledby="detail-title"></div>
+        <div class="catalog-note"><span aria-hidden="true">ⓘ</span> This is a UX demonstration using existing WG-04 source repositories, not an official OUR.ai approved directory. No Screened or Scored labels or downloadable releases have been assumed.</div>
+      </div>
+    </section>
+    <section class="how-section" id="how" aria-labelledby="how-title">
+      <div class="container"><div class="overline">WHY THIS WORKS</div><h2 id="how-title">A website for discovery.<br>GitHub for transparency.</h2>
+      <div class="how-grid">
+        <div class="how-card"><span class="how-number">01</span><h3>Discover</h3><p>Browse by research task and read a plain-language summary. No GitHub skills required just to understand the options.</p></div>
+        <div class="how-card"><span class="how-number">02</span><h3>Examine</h3><p>Open the source repository to check instructions, limitations, data handling and available evaluation evidence.</p></div>
+        <div class="how-card"><span class="how-number">03</span><h3>Use responsibly</h3><p>Use a verified release when available. Keep a record of the tool, version, model and how AI supported your research.</p></div>
+      </div></div>
+    </section>
+    <section class="content-section contribute" id="contribute" aria-labelledby="contribute-title">
+      <div class="container contribute-inner"><div><div class="overline">BUILT BY THE RESEARCH COMMUNITY</div><h2 id="contribute-title">Built something useful?<br>Share it with others.</h2><p>OUR.ai's existing GitHub repository has a contribution guide and a tool-card template. Submissions are reviewed before an official listing is published.</p><div class="contribute-actions"><a class="button button-primary" href="https://github.com/open-user-research/tool-repository/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Read contribution guide ↗</a><a class="button button-outline" href="https://github.com/open-user-research/tool-repository/issues/new/choose" target="_blank" rel="noopener noreferrer">Start a submission ↗</a></div></div><div class="contribute-card"><h3>Before you submit</h3><p>Keep the contribution safe and reusable.</p><ul><li>Use only fictional or synthetic example data.</li><li>Don't include employer-owned or confidential material.</li><li>Explain limitations, authorship and usage.</li></ul><a href="https://github.com/open-user-research/tool-repository/blob/main/TOOL_CARD_TEMPLATE.md" target="_blank" rel="noopener noreferrer">See the existing tool-card template ↗</a></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-inner"><div><strong>OUR.ai <span>Research tools</span></strong><p>Independent concept for WG-19 discussion, not an official release.</p></div><div><a href="https://github.com/open-user-research/tool-repository">GitHub repository ↗</a><a href="https://github.com/open-user-research/tool-repository/pull/2">Existing PR #2 ↗</a></div></div></footer>
+</body>
+</html>
