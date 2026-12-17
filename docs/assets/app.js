@@ -7,8 +7,14 @@
   const count = document.getElementById('result-count');
   const empty = document.getElementById('no-results');
   const details = document.getElementById('detail-panel');
-  let task = 'All';
-  const categories = ['All', ...new Set(tools.map(item => item.task))];
+  let phase = 'All';
+  const phases = [
+    'All',
+    '01. Study Planning & Design',
+    '02. Data Collection',
+    '03. Synthesis & Analysis',
+    '04. Reporting & Storytelling'
+  ];
   const clean = value => String(value ?? '');
   const create = (tag, className, textContent) => {
     const element = document.createElement(tag);
@@ -25,11 +31,11 @@
   }
   function renderFilters() {
     filters.replaceChildren();
-    for (const category of categories) {
-      const b = create('button', 'chip' + (category === task ? ' active' : ''), category);
+    for (const phaseName of phases) {
+      const b = create('button', 'chip' + (phaseName === phase ? ' active' : ''), phaseName);
       b.type = 'button';
-      b.setAttribute('aria-pressed', String(category === task));
-      b.addEventListener('click', () => { task = category; closeDetails(); render(); });
+      b.setAttribute('aria-pressed', String(phaseName === phase));
+      b.addEventListener('click', () => { phase = phaseName; closeDetails(); render(); });
       filters.append(b);
     }
   }
@@ -52,7 +58,7 @@
   function render() {
     renderFilters();
     const q = search.value.trim().toLocaleLowerCase();
-    const found = tools.filter(item => (task === 'All' || item.task === task) &&
+    const found = tools.filter(item => (phase === 'All' || (item.phases || []).includes(phase)) &&
       [item.title, item.description, item.task, item.terms, item.group].join(' ').toLocaleLowerCase().includes(q));
     grid.replaceChildren(...found.map(card));
     empty.hidden = found.length !== 0;
@@ -96,6 +102,6 @@
     heading.focus({preventScroll:true});
   }
   search.addEventListener('input', () => { closeDetails(); render(); });
-  document.getElementById('clear-filters').addEventListener('click', () => { search.value = ''; task = 'All'; closeDetails(); render(); search.focus(); });
+  document.getElementById('clear-filters').addEventListener('click', () => { search.value = ''; phase = 'All'; closeDetails(); render(); search.focus(); });
   render();
 })();
