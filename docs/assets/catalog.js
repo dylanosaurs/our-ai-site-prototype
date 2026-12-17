@@ -6,7 +6,6 @@ window.OUR_TOOL_CATALOG = [
   {
     id: 'survey-planning',
     title: 'Survey Planning & Methodology',
-    task: 'Plan a survey',
     phases: ['01. Study Planning & Design'],
     type: 'AI skill pack',
     group: 'WG-04',
@@ -23,7 +22,6 @@ window.OUR_TOOL_CATALOG = [
   {
     id: 'survey-suitability',
     title: 'Survey Suitability Gate',
-    task: 'Choose a method',
     phases: ['01. Study Planning & Design'],
     type: 'AI skill',
     group: 'WG-04',

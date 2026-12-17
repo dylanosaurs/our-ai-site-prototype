@@ -46,7 +46,7 @@
     const title = create('h3', '', item.title);
     const description = create('p', 'card-description', item.description);
     const meta = create('div', 'card-metadata');
-    meta.append(create('span', 'task-pill', item.task), create('span', 'version', item.sourceVersion));
+    meta.append(create('span', 'phase-pill', (item.phases || []).join(' · ')), create('span', 'version', item.sourceVersion));
     const actions = create('div', 'card-actions');
     const view = create('button', 'button button-card', 'View details →');
     view.type = 'button';
@@ -59,7 +59,7 @@
     renderFilters();
     const q = search.value.trim().toLocaleLowerCase();
     const found = tools.filter(item => (phase === 'All' || (item.phases || []).includes(phase)) &&
-      [item.title, item.description, item.task, item.terms, item.group].join(' ').toLocaleLowerCase().includes(q));
+      [item.title, item.description, item.terms, item.group, ...(item.phases || [])].join(' ').toLocaleLowerCase().includes(q));
     grid.replaceChildren(...found.map(card));
     empty.hidden = found.length !== 0;
     count.textContent = `${found.length} ${found.length === 1 ? 'tool' : 'tools'} found`;
@@ -84,7 +84,7 @@
     heading.id = 'detail-title';
     const summary = create('p', 'detail-lead', item.description);
     const metadata = create('dl', 'info-grid');
-    metadata.append(infoRow('Research task', item.task), infoRow('Tool type', item.type), infoRow('Source version', item.sourceVersion), infoRow('Evaluation label', item.review));
+    metadata.append(infoRow('Research phase', (item.phases || []).join(' · ')), infoRow('Tool type', item.type), infoRow('Source version', item.sourceVersion), infoRow('Evaluation label', item.review));
     const sections = create('div', 'details-grid');
     sections.append(detailSection('Intended use', item.purpose), detailSection('Limitations & evaluation', item.cautions), detailSection('Data handling', item.data));
     const action = create('div', 'detail-actions');
