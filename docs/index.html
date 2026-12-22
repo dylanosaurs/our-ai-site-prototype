@@ -152,7 +152,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,
 
 /* MVP Version 7 — separate optional contribution area; no redundant journey graphic. */
 .contribute .contribute-inner > .contribute-content > p:not(.feedback-link){color:#e3dff3}
-.contribute{background:#242044;color:#ffffff;border-top:1px solid #201a3e; padding:56px 0 60px}
+.contribute{background:#242044;color:#ffffff;border-top:1px solid #201a3e; padding:80px 0 84px}
 .contribute .contribute-inner{display:block}
 .contribute .contribute-content{max-width:850px}
 .contribute h2{color:#ffffff;margin:0 0 12px}
@@ -166,16 +166,35 @@ a:focus-visible,button:focus-visible,input:focus-visible,
 .contribute .feedback-link a{color:#ffffff;font-weight:700;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .contribute .feedback-link a:hover{text-decoration-thickness:2.5px}
 .contribute .button:focus-visible,.contribute a:focus-visible{outline:3px solid #f2db82;outline-offset:4px}
-@media(max-width:650px){.contribute{padding:48px 0 54px}.contribute .contribute-actions{display:flex;align-items:stretch;flex-direction:column}.contribute .contribute-actions .button{width:100%}}
+@media(max-width:650px){.contribute{padding:60px 0 68px}.contribute .contribute-actions{display:flex;align-items:stretch;flex-direction:column}.contribute .contribute-actions .button{width:100%}}
+
+/* Ensure the Hero action icons sit in the centre of their lavender squares.
+   The generic .visual-step span rule otherwise overrides their grid layout. */
+.hero-visual .visual-step > .step-visual-icon.action-icon {
+  display: grid;
+  place-items: center;
+  margin-top: 0;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+}
+.hero-visual .visual-step > .step-visual-icon.action-icon svg {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* Match Contribute with the Hero's height, with content centred vertically. */
+.contribute {display:flex;align-items:center}
 </style>
-</head>
+<!-- V8: Getting started is a separate optional guide, rather than a main-page section. --></head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
 <div class="container nav-row">
 <a aria-label="OUR.ai Research Tools home" class="brand" href="#top"><span aria-hidden="true" class="brand-mark">O</span><span>OUR<span class="brand-dot">.ai</span><small>Research tools</small></span></a>
 <nav aria-label="Main navigation" class="nav-links"><a href="#browse">Explore tools</a><a href="#contribute">Contribute</a></nav>
-<a aria-label="Getting started guide" class="header-guide" href="#getting-started"><span aria-hidden="true" class="guide-symbol">?</span>Getting started</a><a class="button button-outline header-gh" href="https://github.com/open-user-research/tool-repository" rel="noopener noreferrer" target="_blank">View GitHub ↗</a>
+<a aria-label="Getting started guide" class="header-guide" href="getting-started.html"><span aria-hidden="true" class="guide-symbol">?</span>Getting started</a><a class="button button-outline header-gh" href="https://github.com/open-user-research/tool-repository" rel="noopener noreferrer" target="_blank">View GitHub ↗</a>
 </div>
 </header>
 <main id="main">
@@ -186,7 +205,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,
 <p>Free to use, easy to adapt, and open to contributions.</p>
 <div class="hero-actions"><a class="button button-primary" href="#browse">Explore tools <span aria-hidden="true">→</span></a></div>
 </div>
-<aside aria-label="Explore and contribute" class="hero-visual"><a class="visual-step" href="#browse"><span aria-hidden="true" class="step-visual-icon action-icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg></span><div><strong>Explore tools</strong><span>Find tools by research phase and method.</span></div><span aria-hidden="true" class="step-arrow">→</span></a><a class="visual-step" href="#contribute"><span aria-hidden="true" class="step-visual-icon action-icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14"></path></svg></span><div><strong>Contribute</strong><span>Share a tool or provide feedback.</span></div><span aria-hidden="true" class="step-arrow">→</span></a><a class="hero-guide-link" href="#getting-started"><span aria-hidden="true">?</span>New to these tools? Getting started →</a></aside>
+<aside aria-label="Explore and contribute" class="hero-visual"><a class="visual-step" href="#browse"><span aria-hidden="true" class="step-visual-icon action-icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 4 4"></path></svg></span><div><strong>Explore tools</strong><span>Find tools by research phase and method.</span></div><span aria-hidden="true" class="step-arrow">→</span></a><a class="visual-step" href="#contribute"><span aria-hidden="true" class="step-visual-icon action-icon"><svg fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14"></path></svg></span><div><strong>Contribute</strong><span>Share a tool with the community.</span></div><span aria-hidden="true" class="step-arrow">→</span></a><a class="hero-guide-link" href="getting-started.html"><span aria-hidden="true">?</span>New to these tools? Getting started →</a></aside>
 </div>
 </section>
 <section aria-labelledby="browse-title" class="content-section browse" id="browse">
@@ -203,31 +222,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,
 <div aria-labelledby="detail-title" class="detail-panel" hidden="" id="detail-panel" tabindex="-1"></div>
 </div>
 </section>
-<section aria-labelledby="getting-started-title" class="use-section" id="getting-started">
-<div class="container">
-<h2 id="getting-started-title">Getting started</h2>
-<p class="use-lead">Learn how to access a tool and follow its instructions.</p>
-<div class="getting-steps">
-<div class="use-tip"><span class="use-number">01</span><div><h3>Find a tool</h3><p>Search or filter the catalogue, then select View details.</p></div></div>
-<div class="use-tip"><span class="use-number">02</span><div><h3>Check the guidance</h3><p>Read what the tool does and the guidance for using it.</p></div></div>
-<div class="use-tip"><span class="use-number">03</span><div><h3>Open the instructions</h3><p>Use View source &amp; instructions to follow the tool author's steps.</p></div></div>
+<section aria-labelledby="contribute-title" class="content-section contribute" id="contribute">
+<div class="container contribute-inner">
+<div class="contribute-content">
+<h2 id="contribute-title">Contribute</h2>
+<p>Share an AI research tool with the community.</p>
+<div class="contribute-actions">
+<a class="button button-primary" href="https://github.com/open-user-research/tool-repository/issues/new?template=submit-tool-card.yml" rel="noopener noreferrer" target="_blank">Submit a tool ↗</a>
+<a class="button button-outline" href="https://github.com/open-user-research/tool-repository/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" target="_blank">Read contribution guide ↗</a>
+</div>
+
 </div>
 </div>
-</section><section aria-labelledby="contribute-title" class="content-section contribute" id="contribute">
-  <div class="container contribute-inner">
-    <div class="contribute-content">
-      <h2 id="contribute-title">Contribute</h2>
-      <p>Submit an AI research tool for review, or suggest an improvement.</p>
-      <div class="contribute-actions">
-        <a class="button button-primary" href="https://github.com/open-user-research/tool-repository/issues/new?template=submit-tool-card.yml" target="_blank" rel="noopener noreferrer">Submit a tool ↗</a>
-        <a class="button button-outline" href="https://github.com/open-user-research/tool-repository/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Read contribution guide ↗</a>
-      </div>
-      <p class="feedback-link">Have an idea or spotted a problem? <a href="https://github.com/open-user-research/tool-repository/issues/new/choose" target="_blank" rel="noopener noreferrer">Provide feedback ↗</a></p>
-    </div>
-  </div>
 </section>
 </main>
-<footer class="site-footer"><div class="container footer-inner"><div><strong>OUR.ai <span>Research tools</span></strong><p>Open tools for UX research.</p></div><div><a href="https://github.com/open-user-research/tool-repository" rel="noopener noreferrer" target="_blank">GitHub repository ↗</a><a href="https://github.com/open-user-research/tool-repository/blob/main/CONTRIBUTING.md" rel="noopener noreferrer" target="_blank">Contribution guide ↗</a></div></div></footer>
+
 <script>
 // Temporary catalogue for the standalone prototype.
 // In production, generate from approved GitHub Tool Cards and review records;
@@ -399,5 +408,19 @@ window.OUR_TOOL_CATALOG = [
 })();
 
   </script>
+
+<script>
+(() => {
+  const hero=document.querySelector('.hero');
+  const contribute=document.querySelector('.contribute');
+  if (!hero || !contribute) return;
+  const matchHeight=() => {
+    contribute.style.minHeight=`${Math.ceil(hero.getBoundingClientRect().height)}px`;
+  };
+  if ('ResizeObserver' in window) new ResizeObserver(matchHeight).observe(hero);
+  window.addEventListener('resize',matchHeight,{passive:true});
+  matchHeight();
+})();
+</script>
 </body>
 </html>
